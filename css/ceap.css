@@ -575,3 +575,86 @@ img.ceap-img-error {
   text-align: left;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
+
+/* === MODAL DETALLE CURSO === */
+
+/* Contenedor principal del modal - espaciado general */
+.ceap-modal-panel .ceap-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2,27,61,.2) transparent;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* ~20px entre descripción, pastillas, encabezado */
+}
+
+/* Espacio después de la descripción y antes de las pastillas */
+.ceap-modal-panel .ceap-modal-body > *:first-child {
+  margin-bottom: 1.5rem; /* ~24px después de la descripción */
+}
+
+/* Encabezado "PROGRAMA ACADÉMICO" - espacio después de él */
+.ceap-modal-panel .ceap-modal-body h3 {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ceap-navy, #021b3d);
+  margin: 0 0 3rem 0; /* 48px de espacio después del encabezado */
+  padding: 0;
+  text-transform: uppercase;
+}
+
+//* Pastillas de información (semanas, módulos, etc.) */
+.ceap-modal-panel .ceap-modal-body .info-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem; /* ~16px entre pastillas */
+  margin: 0.5rem 0 1rem 0;
+}
+.ceap-modal-panel .ceap-modal-body .info-pill {
+  flex: 0 0 auto;
+  background: var(--ceap-surface, #fff);
+  border: 1px solid var(--ceap-border, #e2e8f0);
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ceap-text, #1e293b);
+}
+
+/* Módulos de la sección Programa Académico */
+.ceap-modal-panel .ceap-modal-body .module {
+  margin-bottom: 0; /* Sin margen extra entre módulos */
+  border: none;
+  padding: 1rem 1.5rem;
+  background: var(--ceap-white, #fff);
+  border-radius: 1rem;
+}
+.ceap-modal-panel .ceap-modal-body .module + .module {
+  margin-top: 1rem; /* 16px de espacio entre módulos consecutivos */
+}
+.ceap-modal-panel .ceap-modal-body .module .module-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ceap-navy, #021b3d);
+  margin-bottom: 0.25rem;
+}
+.ceap-modal-panel .ceap-modal-body .module .module-description {
+  font-size: 0.75rem;
+  color: var(--ceap-text-muted, #64748b);
+}
+
+/* Eliminar cualquier elemento vacío o spacing extra */
+.ceap-modal-panel .ceap-modal-body :empty {
+  display: none;
+}
+
+/* Asegurar alineación a la izquierda de etiqueta y título */
+.ceap-modal-title {
+  left: 1.5rem !important;
+  right: 1.5rem !important;
+}
