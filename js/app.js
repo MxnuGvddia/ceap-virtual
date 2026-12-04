@@ -1868,7 +1868,7 @@ function attachEvents(){
     const contentEl=document.getElementById('modal-content');
     if(!modalEl||!contentEl)return;
     contentEl.innerHTML=`
-      <button type="button" aria-label="Cerrar detalle del curso" class="btn-close-modal absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/60 transition-all">${ic('X','w-4 h-4')}</button>
+      <button type="button" aria-label="Cerrar detalle del curso" class="btn-close-modal absolute top-4 left-4 rounded-full w-10 h-10 bg-[rgba\(2%2C_27%2C_61%2C_0\.45\)] backdrop-blur-[8px] webkit-backdrop-blur-[8px] text-white flex items-center justify-center border-2 border-solid border-[#ffffff] hover:bg-[rgba\(2%2C_27%2C_61%2C_0\.6\)] focus:outline-none focus-visible\:outline-2 focus-visible\:outline-offset-2 focus-visible\:outline-[#ffffff] transition-all">${ic('X','w-4 h-4')}</button>
       <div class="relative ceap-modal-header overflow-hidden shrink-0">
         <img src="${course.image}" alt="${course.title}" width="600" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-[#021b3d]/90 via-[#021b3d]/40 to-transparent"></div>

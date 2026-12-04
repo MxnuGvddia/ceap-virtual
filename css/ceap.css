@@ -122,6 +122,56 @@ body {
   gap: 1rem;
   background: var(--ceap-white, #fff);
 }
+
+/* Ajuste de espaciado dentro del modal de detalle */
+.ceap-modal-panel .ceap-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2,27,61,.2) transparent;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* ~24px entre descripción y pastillas */
+}
+
+/* Espacio después de la descripción */
+.ceap-modal-panel .ceap-modal-body > *:first-child {
+  margin-bottom: 2rem; /* 32px después de la descripción (un poco más de 24px) */
+}
+
+/* Agrupar y espaciar las pastillas */
+.ceap-modal-panel .ceap-modal-body .info-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem; /* ~16px entre pastillas */
+  margin: 0.5rem 0 2rem 0; /* 48px total después de las pastillas (0.5rem antes + 2rem después) */
+}
+
+/* Espacio después del encabezado "PROGRAMA ACADÉMICO" */
+.ceap-modal-panel .ceap-modal-body h3 {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ceap-navy, #021b3d);
+  margin: 0 0 3rem 0; /* 48px después del encabezado */
+  padding: 0;
+  text-transform: uppercase;
+}
+
+/* Ajuste fino: reduciremos esto con una regla más específica abajo */
+.ceap-modal-panel .ceap-modal-body .module {
+  margin-bottom: 0; /* Sin margen extra entre módulos */
+  border: none;
+  padding: 1rem 1.5rem;
+  background: var(--ceap-white, #fff);
+  border-radius: 1rem;
+}
+.ceap-modal-panel .ceap-modal-body .module + .module {
+  margin-top: 1rem; /* 16px de espacio entre módulos consecutivos */
+}
 .ceap-modal-panel .ceap-modal-img-wrapper {
   position: relative;
   width: 100%;

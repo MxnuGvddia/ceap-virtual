@@ -224,7 +224,7 @@
         "ariaHidden": "false",
         "focusId": "course-modal-panel"
       },
-      "afterTab": "btn-close-modal absolute top-4 left-4 z-10 w-9 h-9 rounded-f",
+      "afterTab": "btn-close-modal absolute top-4 left-4 rounded-full w-10 h-10",
       "afterShiftLast": "btn-modal-purchase bg-[#4bae4f] hover:bg-[#3d9e41] text-[#02",
       "closed": {
         "hidden": true,
