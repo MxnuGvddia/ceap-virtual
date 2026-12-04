@@ -81,19 +81,15 @@ body {
   position: fixed;
   inset: 0;
   margin: auto;
-  max-width: min(75vw, 1100px);
-  width: 90%;
-  height: min(70vh, 560px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(2,27,61,.2) transparent;
-  -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius-lg, 12px);
+  max-width: min(85vw, 1400px);
+  width: 95%;
   background: var(--ceap-white, #fff);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 25px 50px -12px rgba(0,0,0,.15), 0 0 0 1px rgba(2,27,61,.05);
+  border-radius: var(--radius-lg, 12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.2), 0 0 0 1px rgba(2,27,61,.05);
   z-index: 100;
+  overflow: hidden;
   transition:
     opacity var(--dur-base) var(--ease-out),
     visibility var(--dur-base) var(--ease-out);
@@ -107,20 +103,101 @@ body {
   opacity: 1;
 }
 
-@supports (height: 100dvh) {
-  .ceap-modal-panel {
-    max-width: min(75vw, 1100px);
-    height: min(70dvh, 560px);
-  }
+/* Estructura interna del modal: flex column con header/main/footer */
+.ceap-modal-panel .ceap-modal-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--ceap-white, #fff);
+}
+.ceap-modal-panel .ceap-modal-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ceap-bg);
+  overflow: hidden;
+}
+.ceap-modal-panel .ceap-modal-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.ceap-modal-panel .ceap-modal-img-wrapper:hover img {
+  transform: scale(1.02);
+}
+.ceap-modal-panel .ceap-modal-category-tag {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  background: rgba(2,27,61,.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--ceap-white, #fff);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--font-bold, 700);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full, 9999px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ceap-modal-panel .ceap-modal-title {
+  position: absolute;
+  bottom: 1rem; left: 1rem; right: 1rem;
+  color: var(--ceap-white, #fff);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  z-index: 1;
+}
+.ceap-modal-panel .ceap-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2,27,61,.2) transparent;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--ceap-white, #fff);
+}
+.ceap-modal-panel .ceap-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.ceap-modal-panel .ceap-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem 0.5rem;
+  background: var(--ceap-white, #fff);
+  border-top: 1px solid var(--ceap-border, #e2e8f0);
+  flex-shrink: 0;
+}
+.ceap-modal-panel .ceap-modal-price {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 700;
+  color: var(--ceap-navy, #021b3d);
+}
+.ceap-modal-panel .ceap-modal-purchase-btn {
+  align-self: flex-start;
+  min-width: 180px;
+}
+.ceap-modal-panel .ceap-modal-purchase-btn .btn-modal-purchase {
+  width: 100%;
 }
 
 /* Overlay detrás del modal */
 .ceap-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 99;
   opacity: 0;
   visibility: hidden;
@@ -132,65 +209,28 @@ body {
   visibility: visible;
 }
 
-/* ==========================================================================
-   1.2 — MOVIMIENTO
-   Solo transform / opacity / color. Nunca width, height, margin ni top.
-   ========================================================================== */
-
-@keyframes ceap-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Animación de entrada suave */
+.ceap-modal-panel.show {
+  animation: ceap-fadeIn var(--dur-base) var(--ease-out) forwards;
+}
+@keyframes ceap-fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
-@keyframes ceap-shake {
-  0%, 100% { transform: translateX(0); }
-  20%      { transform: translateX(-6px); }
-  40%      { transform: translateX(5px); }
-  60%      { transform: translateX(-3px); }
-  80%      { transform: translateX(2px); }
-}
-
-@keyframes ceap-pop {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(0.88, 0.92); }
-  70%  { transform: scale(1.06, 0.96); }
-  100% { transform: scale(1); }
-}
-
-/* --- Hover / press -------------------------------------------------------- */
-/* Se excluye .faq-btn, que depende de su propia transición de color. */
-button:not(:disabled):not(.faq-btn),
-.btn-cat-filter,
-.pref-option {
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-
-button:not(:disabled):not(.faq-btn):active,
-.btn-cat-filter:active,
-.pref-option:active {
-  transform: scale(0.97);
-  transition-duration: 60ms;
-}
-
-/* Anticipación: el CTA sube un poco antes de comprimirse al pulsar. */
-.btn-login:hover {
-  transform: translateY(-1px) scale(1.02);
-}
-
-.btn-login:active {
-  transform: scale(0.97);
-}
-
-button:disabled,
-button[aria-disabled="true"] {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none !important;
+/* Reducir movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .ceap-modal-panel {
+    transition: none;
+  }
+  .ceap-modal-panel.show {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .ceap-modal-overlay {
+    transition: none;
+  }
 }
 
 /* --- Tarjetas ------------------------------------------------------------- */
