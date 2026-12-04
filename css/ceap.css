@@ -196,6 +196,21 @@ button[aria-disabled="true"] {
   }
 }
 
+/* --- Pastillas de información de tarjeta (diseño: verde borde/tinte + azul fondo) --- */
+.course-pill {
+  background-color: rgba(2, 27, 61, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ceap-green, #4bae4f);
+  color: var(--ceap-green, #4bae4f);
+}
+.course-pill:hover {
+  background-color: rgba(2, 27, 61, 0.6);
+}
+.course-pill svg {
+  color: var(--ceap-green, #4bae4f);
+}
+
 /* Entradas de bloque: se acorta el desplazamiento de 30px a 14px. */
 .animate-fade-up {
   animation: ceap-rise var(--dur-slow) var(--ease-out) both;
