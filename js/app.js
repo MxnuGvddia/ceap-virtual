@@ -1869,7 +1869,7 @@ function attachEvents(){
     if(!modalEl||!contentEl)return;
     contentEl.innerHTML=`
       <button type="button" aria-label="Cerrar detalle del curso" class="btn-close-modal absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/60 transition-all">${ic('X','w-4 h-4')}</button>
-      <div class="relative h-40 md:h-48 overflow-hidden shrink-0">
+      <div class="relative ceap-modal-header overflow-hidden shrink-0">
         <img src="${course.image}" alt="${course.title}" width="600" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-[#021b3d]/90 via-[#021b3d]/40 to-transparent"></div>
         <div class="absolute bottom-4 left-6 right-6">
