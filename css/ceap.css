@@ -81,8 +81,11 @@ body {
   position: fixed;
   inset: 0;
   margin: auto;
-  max-width: min(85vw, 1400px);
+  /* Ancho: 85vw menos 35px, con tope de 1365px */
+  max-width: min(calc(85vw - 35px), 1365px);
   width: 95%;
+  /* Alto: 100vh menos 95px para dejar espacio al footer y mantener visibilidad */
+  max-height: calc(100vh - 95px);
   background: var(--ceap-white, #fff);
   border-radius: var(--radius-lg, 12px);
   backdrop-filter: blur(16px);
@@ -95,6 +98,9 @@ body {
     visibility var(--dur-base) var(--ease-out);
   visibility: hidden;
   opacity: 0;
+  /* Centrado vertical con margen igual arriba/abajo */
+  margin-top: calc(95px / 2);
+  margin-bottom: calc(95px / 2);
 }
 
 /* Modal visible (añadido por JS) */
@@ -114,7 +120,9 @@ body {
 .ceap-modal-panel .ceap-modal-img-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  /* Altura proporcional: reducida para dejar espacio a info y footer */
+  flex: 0 0 45%;
+  max-height: 400px;
   background: var(--ceap-bg);
   overflow: hidden;
 }
@@ -170,10 +178,11 @@ body {
   width: 6px;
 }
 .ceap-modal-panel .ceap-modal-footer {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1rem 0.5rem;
+  padding: 0.75rem 1rem;
   background: var(--ceap-white, #fff);
   border-top: 1px solid var(--ceap-border, #e2e8f0);
   flex-shrink: 0;
