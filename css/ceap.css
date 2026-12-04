@@ -76,17 +76,60 @@ body {
 
 /* --------------------------------------------------------------------------
    Panel del detalle de curso
-   h-[88vh] se salía de pantalla en móvil al aparecer la barra del navegador.
-   min() respeta el tope de 680 px y la altura dinámica cuando existe.
    -------------------------------------------------------------------------- */
 .ceap-modal-panel {
-  height: min(88vh, 680px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: min(75vw, 1100px);
+  width: 90%;
+  height: min(70vh, 560px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2,27,61,.2) transparent;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--ceap-white, #fff);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.15), 0 0 0 1px rgba(2,27,61,.05);
+  z-index: 100;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility var(--dur-base) var(--ease-out);
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Modal visible (añadido por JS) */
+.ceap-modal-panel:not(.hidden) {
+  visibility: visible;
+  opacity: 1;
 }
 
 @supports (height: 100dvh) {
   .ceap-modal-panel {
-    height: min(88dvh, 680px);
+    max-width: min(75vw, 1100px);
+    height: min(70dvh, 560px);
   }
+}
+
+/* Overlay detrás del modal */
+.ceap-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out),
+    visibility var(--dur-base) var(--ease-out);
+}
+.ceap-modal-overlay:not(.hidden) {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ==========================================================================

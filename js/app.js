@@ -1956,11 +1956,23 @@ function attachEvents(){
       if(c){setState({courseToPurchase:c});if(!state.user){setState({view:'login',registering:true});notify('Por favor, crea una cuenta para completar tu inscripción.','info');}else setState({view:'payment'});}
     };
   }
+  // Crear overlay si no existe
+    const overlayEl=document.getElementById('modal-overlay');
+    if(!overlayEl){
+      overlayEl=document.createElement('div');
+      overlayEl.id='modal-overlay';
+      overlayEl.className='ceap-modal-overlay';
+      document.body.appendChild(overlayEl);
+    }
+    overlayEl.classList.remove('hidden');
+    overlayEl.setAttribute('aria-hidden','false');
   window.__ceapOpenCourseModal=openCourseModal;
   function closeCourseModal(){
     const m=document.getElementById('course-detail-modal');
     if(!m)return;
     m.classList.add('hidden');m.setAttribute('aria-hidden','true');
+    const o=document.getElementById('modal-overlay');
+    if(o)o.classList.add('hidden');
     document.body.style.overflow='';
     const f=window.__ceapCourseModalFocus;
     if(f&&typeof f.focus==='function')f.focus();
