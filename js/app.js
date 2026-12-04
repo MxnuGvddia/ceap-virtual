@@ -604,9 +604,9 @@ function renderDiplomadosPage(){
 
   <section class="py-16 px-6 bg-slate-50 flex-1">
     <div class="max-w-7xl mx-auto space-y-16">
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="course-grid">
         ${flt.map(course=>`
-          <div class="course-card bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-2xl hover:border-emerald-500/30 transition-all duration-300 flex flex-col animate-scale-in group">
+          <div class="course-card bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-2xl hover:border-emerald-500/30 transition-all duration-300 flex flex-col animate-scale-in group min-h-[540px]">
             <div class="relative h-52 overflow-hidden">
               <img src="${course.image}" alt="${course.title}" width="600" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-[#021b3d]/80 via-transparent to-transparent"></div>
@@ -625,7 +625,7 @@ function renderDiplomadosPage(){
                 ${ic('CheckCircle','w-3.5 h-3.5')} <span>Certificado avalado por MINEDUCIT</span>
               </div>
             </div>
-            <div class="px-6 pb-6 flex items-center justify-between">
+            <div class="px-6 pb-8 mt-auto flex items-center justify-between">
               <div>
                 <span class="text-[10px] uppercase text-slate-400 font-bold block">Inversión única</span>
                 <span class="text-2xl font-black text-[#021b3d]">$${course.price}</span>
