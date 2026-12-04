@@ -1878,7 +1878,7 @@ function attachEvents(){
       </div>
       </div>
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">
-        <div class="p-5 md:p-6 space-y-5">
+        <div class="ceap-modal-body">
           <p class="text-sm text-slate-600 leading-relaxed">${course.description}</p>
           <div class="flex flex-wrap gap-3">
             <div class="flex items-center gap-2 bg-slate-100 rounded-xl px-4 py-2.5">
@@ -1896,7 +1896,7 @@ function attachEvents(){
           </div>
 
           <div>
-            <h3 class="text-sm font-black text-[#021b3d] uppercase tracking-wider mb-4">Programa Académico</h3>
+            <h3 class="text-sm font-black text-[#021b3d] uppercase tracking-wider mb-4">Programa Académico</h3><div class="ceap-modal-program">
             <div class="space-y-3">
               ${course.modules.map((m,i)=>`
                 <div class="flex items-start gap-4 ${moduleColors[i]} rounded-xl p-4 transition-all hover:scale-[1.01]">

@@ -294,6 +294,11 @@ body {
 }
 
 /* Reducir movimiento si el usuario lo prefiere */
+
+.ceap-modal-body{padding:20px;display:flex;flex-direction:column;gap:24px}
+@media (min-width:768px){.ceap-modal-body{padding:24px}}
+.ceap-modal-body > p{margin:0}
+.ceap-modal-program{margin-top:24px}
 @media (prefers-reduced-motion: reduce) {
   .ceap-modal-panel {
     transition: none;
@@ -575,6 +580,16 @@ img.ceap-img-error {
 #ceap-main:focus-visible { outline: 2px solid var(--c-green, #4bae4f); outline-offset: -2px; }
 .ceap-modal-panel:focus { outline: none; }
 .ceap-modal-panel:focus-visible { outline: 2px solid var(--c-green, #4bae4f); outline-offset: 2px; }
+
+/* Botón cerrar modal detalle */
+.ceap-modal-close{
+  position:absolute;top:16px;left:16px;width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(2,27,61,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff;color:#ffffff;cursor:pointer;z-index:2;transition:background .2s ease
+}
+.ceap-modal-close:hover{background:rgba(2,27,61,.6)}
+.ceap-modal-close:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.ceap-modal-close svg{width:14px;height:14px}
+
+/* === MODAL DETALLE CURSO === */
 
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }
