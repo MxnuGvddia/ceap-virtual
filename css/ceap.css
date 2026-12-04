@@ -1,0 +1,383 @@
+/* ==========================================================================
+   CEAP Virtual — Capa de sistema visual
+   --------------------------------------------------------------------------
+   Se carga DESPUÉS de css/tailwind.css y del <style> del documento.
+   No redefine la identidad: centraliza los valores que ya existen en el
+   sitio y corrige problemas de layout.
+
+   Orden de capas:
+     css/tailwind.css  -> utilidades compiladas (no se edita a mano)
+     <style> (head)    -> keyframes y helpers propios
+     css/ceap.css      -> esta capa: tokens + correcciones
+   ========================================================================== */
+
+:root {
+  /* --- Marca (valores actuales, sin cambios) --- */
+  --ceap-green:        #4bae4f;
+  --ceap-green-hover:  #3d913f;
+  --ceap-green-text:   #35803a; /* verde accesible como texto sobre blanco: 4.88:1 */
+  --ceap-navy:         #021b3d;
+  --ceap-bg:           #f3f6f9;
+  --ceap-white:        #ffffff;
+
+  /* --- Superficies y texto --- */
+  --ceap-surface:      #ffffff;
+  --ceap-border:       #e2e8f0; /* slate-200 */
+  --ceap-text:         #1e293b; /* slate-800 */
+  --ceap-text-muted:   #475569; /* slate-600 */
+  --ceap-text-soft:    #64748b; /* slate-500 */
+
+  /* --- Radios --- */
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.10), 0 8px 10px -6px rgb(0 0 0 / 0.10);
+
+  /* --- Movimiento (Parte 1) --- */
+  --dur-fast: 120ms;  /* hover / press */
+  --dur-base: 180ms;  /* transición estándar de UI */
+  --dur-slow: 320ms;  /* entradas de contenido */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Altura de viewport (móvil) --- */
+  --app-vh: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root { --app-vh: 100dvh; }
+}
+
+/* --------------------------------------------------------------------------
+   Corrección de desbordamiento horizontal
+   `clip` evita el scroll lateral sin crear un contexto que rompa sticky.
+   -------------------------------------------------------------------------- */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   CTA "Aula Virtual (Ingresar)" del header
+   Tenía px-[280px]: ~560 px de padding y desbordamiento en todos los anchos.
+   Se conserva el mismo botón (color, borde, sombra) con padding responsive.
+   -------------------------------------------------------------------------- */
+.btn-login {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Panel del detalle de curso
+   h-[88vh] se salía de pantalla en móvil al aparecer la barra del navegador.
+   min() respeta el tope de 680 px y la altura dinámica cuando existe.
+   -------------------------------------------------------------------------- */
+.ceap-modal-panel {
+  height: min(88vh, 680px);
+}
+
+@supports (height: 100dvh) {
+  .ceap-modal-panel {
+    height: min(88dvh, 680px);
+  }
+}
+
+/* ==========================================================================
+   1.2 — MOVIMIENTO
+   Solo transform / opacity / color. Nunca width, height, margin ni top.
+   ========================================================================== */
+
+@keyframes ceap-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ceap-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(5px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(2px); }
+}
+
+@keyframes ceap-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.88, 0.92); }
+  70%  { transform: scale(1.06, 0.96); }
+  100% { transform: scale(1); }
+}
+
+/* --- Hover / press -------------------------------------------------------- */
+/* Se excluye .faq-btn, que depende de su propia transición de color. */
+button:not(:disabled):not(.faq-btn),
+.btn-cat-filter,
+.pref-option {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+button:not(:disabled):not(.faq-btn):active,
+.btn-cat-filter:active,
+.pref-option:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+
+/* Anticipación: el CTA sube un poco antes de comprimirse al pulsar. */
+.btn-login:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.btn-login:active {
+  transform: scale(0.97);
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* --- Tarjetas ------------------------------------------------------------- */
+.course-card {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+}
+
+/* --- Entradas escalonadas (stagger) -------------------------------------- */
+.course-card {
+  animation: ceap-rise var(--dur-slow) var(--ease-out) both;
+}
+.course-card:nth-child(1) { animation-delay: 0ms; }
+.course-card:nth-child(2) { animation-delay: 45ms; }
+.course-card:nth-child(3) { animation-delay: 90ms; }
+.course-card:nth-child(4) { animation-delay: 135ms; }
+.course-card:nth-child(5) { animation-delay: 180ms; }
+.course-card:nth-child(6) { animation-delay: 225ms; }
+
+/* Entradas de bloque: se acorta el desplazamiento de 30px a 14px. */
+.animate-fade-up {
+  animation: ceap-rise var(--dur-slow) var(--ease-out) both;
+}
+
+/* --- Microinteracciones -------------------------------------------------- */
+/* Squash & stretch en el icono de "ver contraseña" y en el envío. */
+.btn-toggle-pw:active svg {
+  animation: ceap-pop var(--dur-base) var(--ease-out);
+}
+
+/* Shake de error de formulario (lo aplica el JS al fallar la validación). */
+.ceap-shake {
+  animation: ceap-shake 320ms var(--ease-out);
+}
+
+/* --- Animaciones infinitas ------------------------------------------------ */
+/* El glow se ejecuta una sola vez y descansa (antes: bucle de 2 s). */
+.animate-pulse-glow {
+  animation-iteration-count: 1;
+}
+
+/* El ticker va más lento para no competir con la lectura. */
+.animate-marquee {
+  animation-duration: 42s;
+}
+
+/* --- Shared element: transición entre vistas ------------------------------ */
+/* render() usa document.startViewTransition() cuando cambia la vista. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-out);
+}
+
+/* ==========================================================================
+   Respeto por prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .course-card:hover,
+  .btn-login:hover,
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   1.3 — ESTADOS DE CARGA Y VACÍO
+   ========================================================================== */
+
+/* Placeholder de imágenes: evita el rectángulo blanco durante la descarga. */
+img {
+  background-color: #e9eef3;
+}
+
+/* La imagen ya cargó: el fondo placeholder desaparece. */
+img.ceap-img-ready {
+  background-color: transparent;
+}
+
+/* Imagen rota: trama neutra; el texto alternativo sigue visible. */
+img.ceap-img-error {
+  background-color: #eef2f6;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #e3e9ef 0 6px,
+    #eef2f6 6px 12px
+  );
+}
+
+/* Esqueleto reutilizable para estados de carga asíncronos. */
+.ceap-skeleton {
+  background: linear-gradient(100deg, #e9eef3 30%, #f6f9fc 50%, #e9eef3 70%);
+  background-size: 220% 100%;
+  animation: ceap-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes ceap-shimmer {
+  from { background-position: 140% 0; }
+  to   { background-position: -40% 0; }
+}
+
+/* Estado vacío del buscador: misma frase, legible y con icono. */
+.search-empty-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ceap-text-muted);
+}
+
+.search-empty-msg > svg {
+  color: var(--ceap-text-soft);
+}
+
+/* ==========================================================================
+   1.4 — LEGIBILIDAD Y OBJETIVOS TÁCTILES
+   ========================================================================== */
+
+/* Tailwind compiló 8 px, 9 px y 10 px; por debajo de 11 px la lectura se degrada. */
+.text-\[8px\],
+.text-\[9px\],
+.text-\[10px\] {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Utility arbitraria usada en la navegación del header (13 px). */
+.text-\[13px\] {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* En pantallas táctiles, los controles principales alcanzan 44 px. */
+@media (max-width: 900px) {
+  .btn-login,
+  .btn-register,
+  .btn-cat-filter,
+  .nav-link,
+  .faq-btn,
+  .btn-toggle-register,
+  .btn-cookie-accept,
+  .btn-cookie-reject,
+  .btn-load-gis,
+  .btn-pay-method,
+  .btn-back-landing,
+  .btn-toggle-pw,
+  .btn-cancel-payment,
+  .ceap-social-link {
+    min-height: 44px;
+  }
+}
+
+/* Enlaces sociales del pie: caja táctil sin alterar el icono. */
+.ceap-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+}
+
+/* "Cancelar compra" es un botón de texto: necesita altura de objetivo. */
+.btn-cancel-payment {
+  min-height: 32px;
+}
+
+/* "Recordarme" en el acceso: el área clicable cubre toda la etiqueta. */
+.login-form label.flex {
+  min-height: 32px;
+}
+
+/* Manipulación táctil sin retardo de 300 ms en cualquier dispositivo coarse. */
+@media (pointer: coarse) {
+  button,
+  .nav-link,
+  summary,
+  a,
+  label {
+    touch-action: manipulation;
+  }
+}
+/* Enlace "saltar al contenido": visible solo al recibir foco. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  background: var(--c-navy, #021b3d);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm, 8px);
+  font-weight: 700;
+  font-size: 13px;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 8px; }
+
+/* El destino del enlace puede recibir foco sin marco permanente. */
+#ceap-main:focus { outline: none; }
+#ceap-main:focus-visible { outline: 2px solid var(--c-green, #4bae4f); outline-offset: -2px; }
+.ceap-modal-panel:focus { outline: none; }
+.ceap-modal-panel:focus-visible { outline: 2px solid var(--c-green, #4bae4f); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+}
