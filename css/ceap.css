@@ -125,9 +125,8 @@ body {
 .ceap-modal-panel .ceap-modal-img-wrapper {
   position: relative;
   width: 100%;
-  /* Altura proporcional: reducida para dejar espacio a info y footer */
-  flex: 0 0 45%;
-  max-height: 400px;
+  /* Altura relativa de la imagen de cabecera: 35vh con tope de 300px y suelo de 160px */
+  height: clamp(160px, 35vh, 300px);
   background: var(--ceap-bg);
   overflow: hidden;
 }
