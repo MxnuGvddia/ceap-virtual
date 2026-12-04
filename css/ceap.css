@@ -540,12 +540,16 @@ img.ceap-img-error {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
   text-align: left;
 }
 .ceap-modal-category {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  align-self: flex-start;
   background: #4bae4f;
   color: #021b3d;
   font-size: 10px;
@@ -554,11 +558,12 @@ img.ceap-img-error {
   text-transform: uppercase;
   padding: 0.25rem 0.625rem;
   border-radius: 9999px;
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.5rem 0;
 }
-.ceap-modal-category .ceap-icon {
+.ceap-modal-category svg {
   width: 12px;
   height: 12px;
+  flex-shrink: 0;
 }
 .ceap-modal-heading {
   color: #ffffff;
@@ -566,5 +571,7 @@ img.ceap-img-error {
   font-size: clamp(1.25rem, 2.2vw, 1.5rem);
   line-height: 1.2;
   margin: 0;
+  padding: 0;
+  text-align: left;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
