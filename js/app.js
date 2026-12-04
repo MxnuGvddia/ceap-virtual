@@ -1873,8 +1873,8 @@ function attachEvents(){
         <img src="${course.image}" alt="${course.title}" width="600" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-[#021b3d]/90 via-[#021b3d]/40 to-transparent"></div>
       <div class="ceap-modal-title">
-        <span class="inline-flex items-center gap-1 bg-[#4bae4f] text-[#021b3d] text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider mb-2">
-        <h2 id="course-modal-title" class="text-xl md:text-2xl font-black text-white leading-tight">
+        <span class="ceap-modal-category">${ic('CheckCircle','w-3 h-3')} ${course.category}</span>
+        <h2 id="course-modal-title" class="ceap-modal-heading">${course.title}</h2>
       </div>
       </div>
       <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">

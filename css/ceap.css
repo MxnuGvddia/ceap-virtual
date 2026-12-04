@@ -529,3 +529,42 @@ img.ceap-img-error {
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }
 }
+
+/* Bloque de texto sobre la imagen de cabecera del modal */
+.ceap-modal-title {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.ceap-modal-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #4bae4f;
+  color: #021b3d;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  margin-bottom: 0.5rem;
+}
+.ceap-modal-category .ceap-icon {
+  width: 12px;
+  height: 12px;
+}
+.ceap-modal-heading {
+  color: #ffffff;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}

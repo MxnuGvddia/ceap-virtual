@@ -1,0 +1,265 @@
+{
+  "views": {
+    "390": {
+      "landing": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Qui├®nes Somos",
+        "h1": 1
+      },
+      "servicios": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Servicios",
+        "h1": 1
+      },
+      "capacitacion": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Capacitaci├│n",
+        "h1": 1
+      },
+      "asesoria": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Asesor├¡a y Consultor├¡a",
+        "h1": 1
+      },
+      "diplomados": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Diplomados",
+        "h1": 1
+      },
+      "testimonios": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "Testimonios",
+        "h1": 1
+      },
+      "faq": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": "FAQ",
+        "h1": 1
+      },
+      "login": {
+        "header": 0,
+        "loginBtns": 0,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": 0,
+        "ariaCurrent": null,
+        "h1": 1
+      }
+    },
+    "1440": {
+      "landing": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Qui├®nes Somos",
+        "h1": 1
+      },
+      "servicios": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Servicios",
+        "h1": 1
+      },
+      "capacitacion": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Capacitaci├│n",
+        "h1": 1
+      },
+      "asesoria": {
+        "header": 1,
+        "loginBtns": 2,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Asesor├¡a y Consultor├¡a",
+        "h1": 1
+      },
+      "diplomados": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Diplomados",
+        "h1": 1
+      },
+      "testimonios": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "Testimonios",
+        "h1": 1
+      },
+      "faq": {
+        "header": 1,
+        "loginBtns": 1,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": "FAQ",
+        "h1": 1
+      },
+      "login": {
+        "header": 0,
+        "loginBtns": 0,
+        "main": 1,
+        "emptyHash": 0,
+        "overflow": -15,
+        "ariaCurrent": null,
+        "h1": 1
+      },
+      "dashboard": {
+        "header": 1,
+        "main": 1,
+        "overflow": -15
+      },
+      "profile": {
+        "header": 0,
+        "main": 1,
+        "overflow": 0,
+        "labels": [
+          {
+            "text": "Nombre completo",
+            "for": "profile-name"
+          },
+          {
+            "text": "Correo electr├│nico",
+            "for": "profile-email"
+          },
+          {
+            "text": "Tel├®fono",
+            "for": "profile-phone"
+          },
+          {
+            "text": "Programa actual",
+            "for": "profile-program"
+          },
+          {
+            "text": "Subir foto",
+            "for": "profile-avatar"
+          }
+        ]
+      },
+      "payment": {
+        "header": 0,
+        "main": 1,
+        "overflow": 0
+      },
+      "viewer": {
+        "header": 1,
+        "main": 1,
+        "overflow": 0
+      }
+    }
+  },
+  "tests": {
+    "mobileNav": {
+      "before": {
+        "expanded": "false",
+        "hidden": true
+      },
+      "opened": {
+        "expanded": "true",
+        "hidden": false
+      },
+      "viewAfter": "capacitacion",
+      "hiddenAfter": false,
+      "expandedAfter": "false"
+    },
+    "mobileEscape": {
+      "opened": true,
+      "hidden": true,
+      "expanded": "false"
+    },
+    "servicios": {
+      "opened": {
+        "cls": true,
+        "expanded": "true"
+      },
+      "closed": true,
+      "expandedAfter": "false"
+    },
+    "modal": {
+      "opened": {
+        "hidden": false,
+        "ariaHidden": "false",
+        "focusId": "course-modal-panel"
+      },
+      "afterTab": "btn-close-modal absolute top-4 left-4 z-10 w-9 h-9 rounded-f",
+      "afterShiftLast": "btn-modal-purchase bg-[#4bae4f] hover:bg-[#3d9e41] text-[#02",
+      "closed": {
+        "hidden": true,
+        "ariaHidden": "true",
+        "restored": false,
+        "bodyOverflow": ""
+      }
+    },
+    "live": {
+      "live": "Mensaje de prueba para lectores",
+      "toastAriaHidden": "true"
+    },
+    "loginLabels": {
+      "inputs": [
+        {
+          "id": "login-username",
+          "type": "text",
+          "label": true,
+          "aria": null
+        },
+        {
+          "id": "login-password",
+          "type": "password",
+          "label": true,
+          "aria": null
+        },
+        {
+          "id": "",
+          "type": "checkbox",
+          "label": false,
+          "aria": null
+        }
+      ],
+      "togglePressed": "false"
+    }
+  },
+  "errors": []
+}
