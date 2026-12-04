@@ -299,7 +299,29 @@ body {
 @media (min-width:768px){.ceap-modal-body{padding:24px}}
 .ceap-modal-body > p{margin:0}
 .ceap-modal-program{margin-top:24px}
-@media (prefers-reduced-motion: reduce) {
+
+/* Íconos en el modal body */
+.ceap-modal-body .info-pill svg,
+.ceap-modal-body .module .module-description svg,
+.ceap-modal-body svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* Ajustar el Programa Académico - centrado vertical */
+.ceap-modal-program {
+  margin-top: 0;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Espaciado entre pastillas y programa */
+.ceap-modal-body .info-pills {
+  margin: 1rem 0 1.5rem 0;
+}
+.ceap-modal-body svg { width: 18px !important; height: 18px !important; color: #4bae4f !important; } .ceap-modal-body .info-pill svg, .ceap-modal-body .flex .svg { width: 16px; height: 16px; } .ceap-modal-body .module .module-description svg { width: 14px; height: 14px; }@media (prefers-reduced-motion: reduce) {
   .ceap-modal-panel {
     transition: none;
   }
