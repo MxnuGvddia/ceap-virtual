@@ -81,8 +81,13 @@ body {
   position: fixed;
   inset: 0;
   margin: auto;
-  /* Ancho: 85vw menos 35px, con tope de 1365px */
-  max-width: min(calc(85vw - 35px), 1365px);
+  /* Ancho: 82.5vw menos 226px, con tope de 1087px */
+  max-width: min(calc(82.5vw - 226px), 1087px);
+  /* Alto: 100vh menos 226px en total */
+  max-height: calc(100vh - 226px);
+  /* Centrado vertical con margen igual arriba/abajo (226px total / 2) */
+  margin-top: calc(226px / 2);
+  margin-bottom: calc(226px / 2);"
   width: 95%;
   /* Alto: 100vh menos 95px para dejar espacio al footer y mantener visibilidad */
   max-height: calc(100vh - 95px);
